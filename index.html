@@ -23,7 +23,7 @@
     <button data-mode="bangla" class="mode">বাংলা সরাসরি</button>
     <button data-mode="english" class="mode">English</button>
   </div>
-  <button id="voiceBtn" class="voice">🎤 Voice Typing</button>
+  <button id="voiceBtn" class="voice" title="F8">🎤 Voice Typing (F8)</button>
   <button id="copyBtn">📋 Copy</button>
   <button id="saveBtn">💾 Save .txt</button>
   <button id="openBtn">📂 Open</button>
@@ -31,7 +31,7 @@
   <label class="fontctl">Font <input type="range" id="fontRange" min="16" max="40" value="24"></label>
 </div>
 
-<div id="status" class="status">Phonetic mode: ইংরেজি অক্ষরে লিখুন, বাংলা হয়ে যাবে। যেমন: ami bhalo achi</div>
+<div id="status" class="status">Phonetic mode: ইংরেজি অক্ষরে লিখুন, বাংলা হয়ে যাবে। যেমন: ami bhalo achi • সারা সিস্টেমে F2 = বাংলা/English overlay, F8 = Voice</div>
 
 <textarea id="editor" placeholder="এখানে লিখুন… ami bhalo achi লিখে দেখুন" spellcheck="false"></textarea>
 
@@ -48,7 +48,7 @@
     <div>ami → আমি<br>tumi → তুমি<br>kemon acho → কেমন আছো<br>bangla → বাংলা<br>bhalo → ভালো</div>
     <div>kh=খ gh=ঘ ch=ছ jh=ঝ th=থ dh=ধ ph/f=ফ bh/v=ভ sh=শ<br>T=ট D=ড N=ণ S=ষ R=ড়<br>O=ও/ো (Omar → ওমার)<br>ee/I=ী oo/U=ূ oi=ৈ ou=ৌ</div>
     <div>যুক্তাক্ষর: kk=ক্ক st=স্ত nd=ন্দ kkh=ক্ষ gy=জ্ঞ<br>ng=ং (bangla) • ঁ = ~ • ঃ = :<br>সংখ্যা: 2026 → ২০২৬<br>দাঁড়ি: . → ।</div>
-    <div>🎤 Voice: মাইক বাটনে চাপ দিয়ে বাংলায় বলুন (internet লাগবে)।<br>Voice কাজ না করলে Windows-এর <b>Win+H</b> চেপে dictation ব্যবহার করুন।</div>
+    <div>⌨️ Hotkey: সারা সিস্টেমে <b>F2</b> চাপলে বাংলা/English overlay, <b>F8</b> চাপলে voice typing (backup Ctrl+Shift+B / Ctrl+Shift+V)।<br>🎤 Voice: <b>Voice Typing</b> বাটনে চাপ দিলে browser-এ (Chrome/Edge) voice page খুলবে, সেখানে মাইক চেপে বাংলায় বলুন, Copy করে এখানে Paste করুন (internet লাগবে)।<br>বিকল্প: editor-এ ক্লিক করে Windows-এর <b>Win+H</b> চেপে dictation ব্যবহার করুন।</div>
   </div>
 </details>
 

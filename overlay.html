@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>BanglaOmar Overlay</title>
+<style>
+*{box-sizing:border-box;font-family:'Nirmala UI','Hind Siliguri',sans-serif}
+body{margin:0;background:transparent;overflow:hidden}
+#box{margin:10px;background:rgba(18,24,32,.96);border:1px solid #2ecc71;border-radius:16px;padding:12px;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.5);transform:translateY(24px) scale(.97);opacity:0;transition:all .28s cubic-bezier(.2,.9,.25,1.2)}
+body.show #box{transform:none;opacity:1}
+.row{display:flex;gap:8px;align-items:center}
+.logo{width:34px;height:34px;border-radius:50%;background:#0a7a42;display:grid;place-items:center;font-size:20px;font-weight:700}
+button{border:0;border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:700;transition:all .2s}
+button:hover{transform:translateY(-1px)}
+.on{background:#0a7a42;color:#fff}.off{background:#2a3442;color:#cbd5e1}
+#voice{background:#e63946;color:#fff}
+textarea{width:100%;height:74px;margin-top:10px;border-radius:12px;border:1px solid #334155;background:#0b1118;color:#fff;font-size:22px;padding:10px;outline:none;resize:none}
+textarea:focus{border-color:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.25)}
+.hint{font-size:12px;color:#94a3b8;margin-top:7px}
+</style></head><body>
+<div id="box">
+<div class="row"><div class="logo">ব</div><strong>BanglaOmar</strong>
+<button id="bn" class="on">বাংলা Phonetic</button><button id="en" class="off">English</button>
+<button id="voice">🎤 Voice</button><span style="flex:1"></span><button id="close" class="off">✕</button></div>
+<textarea id="t" placeholder="ami bhalo achi লিখুন, Enter = আগের app-এ বসবে"></textarea>
+<div class="hint">Enter: insert • Esc: বন্ধ • F2: বাংলা/English toggle • F8: voice</div>
+</div>
+<script src="transliterate.js"></script>
+<script>
+let mode='bn',roman='';
+const t=document.getElementById('t');
+function setMode(m){mode=m;roman='';
+ document.getElementById('bn').className=m==='bn'?'on':'off';
+ document.getElementById('en').className=m==='en'?'on':'off';
+ t.placeholder=m==='bn'?'ami bhalo achi লিখুন, Enter = আগের app-এ বসবে':'Type English, Enter = insert into previous app';
+ t.focus();}
+document.getElementById('bn').onclick=()=>setMode('bn');
+document.getElementById('en').onclick=()=>setMode('en');
+document.getElementById('close').onclick=()=>window.banglaOmar.overlayClose();
+document.getElementById('voice').onclick=()=>window.banglaOmar.openVoice();
+t.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();window.banglaOmar.overlayInsert(t.value);t.value='';roman='';return;}
+ if(e.key==='Escape'){window.banglaOmar.overlayClose();return;}
+ if(mode!=='bn')return;
+ if(e.key==='Backspace'){e.preventDefault();roman=roman.slice(0,-1);t.value=BanglaPhonetic.transliterateText(roman);return;}
+ if(e.key.length===1&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();roman+=e.key;t.value=BanglaPhonetic.transliterateText(roman);}
+});
+window.banglaOmar.onOverlayShow((m)=>{document.body.classList.remove('show');requestAnimationFrame(()=>document.body.classList.add('show'));if(m)setMode(m);t.focus();t.select();});
+if(window.banglaOmar.onOverlayVoice)window.banglaOmar.onOverlayVoice(()=>{document.getElementById('voice').click();});
+setMode('bn');
+</script></body></html>

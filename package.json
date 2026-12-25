@@ -1,6 +1,6 @@
 {
   "name": "banglaomar",
-  "version": "1.0.0",
+  "version": "2.0.1",
   "description": "BanglaOmar - Bangla Unicode typing with phonetic keyboard and voice typing",
   "main": "main.js",
   "scripts": {
@@ -21,10 +21,12 @@
       "main.js",
       "preload.js",
       "index.html",
+      "overlay.html",
       "renderer.js",
       "transliterate.js",
       "styles.css",
-      "package.json"
+      "package.json",
+      "voice.html"
     ],
     "win": {
       "target": [

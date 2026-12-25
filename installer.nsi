@@ -2,15 +2,15 @@ Unicode True
 !include "MUI2.nsh"
 
 Name "BanglaOmar"
-OutFile "dist\BanglaOmar-Setup-1.0.0.exe"
+OutFile "dist\BanglaOmar-Setup-2.0.1.exe"
 InstallDir "$LOCALAPPDATA\Programs\BanglaOmar"
 RequestExecutionLevel user
-SetCompressor /SOLID lzma
-VIProductVersion "1.0.0.0"
+SetCompressor zlib
+VIProductVersion "2.0.1.0"
 VIAddVersionKey "ProductName" "BanglaOmar"
 VIAddVersionKey "FileDescription" "BanglaOmar Setup - Bangla Unicode typing"
 VIAddVersionKey "CompanyName" "Omar Faruque"
-VIAddVersionKey "FileVersion" "1.0.0.0"
+VIAddVersionKey "FileVersion" "2.0.1.0"
 
 !define MUI_ICON "build\icon.ico"
 !define MUI_UNICON "build\icon.ico"
@@ -34,7 +34,7 @@ Section "Install"
   CreateShortcut "$SMPROGRAMS\BanglaOmar\Uninstall.lnk" "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BanglaOmar" "DisplayName" "BanglaOmar"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BanglaOmar" "UninstallString" "$\"$INSTDIR\Uninstall.exe$\""
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BanglaOmar" "DisplayVersion" "1.0.0"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BanglaOmar" "DisplayVersion" "2.0.1"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BanglaOmar" "Publisher" "Omar Faruque"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BanglaOmar" "DisplayIcon" "$INSTDIR\BanglaOmar.exe"
 SectionEnd

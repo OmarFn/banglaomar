@@ -137,33 +137,19 @@ document.getElementById('darkBtn').onclick = () => {
 };
 fontRange.oninput = () => { editor.style.fontSize = fontRange.value + 'px'; localStorage.setItem('bo-font', fontRange.value); };
 
-// ---- voice typing (Web Speech API, bn-BD) ----
+// ---- voice typing ----
+// Electron-এর ভেতরে Web Speech চলে না (Google speech API key নেই, 'network'
+// error আসে)। তাই Voice Typing বাটন default browser-এ (Chrome/Edge) hosted
+// voice page খোলে, সেখানে bn-BD voice typing কাজ করে, Copy করে এখানে Paste।
 const voiceBtn = document.getElementById('voiceBtn');
-let recog = null, listening = false, voiceBase = '';
-voiceBtn.onclick = () => {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { setStatus('⚠️ এই পরিবেশে voice recognition নেই। Windows-এ Win+H চেপে dictation চেষ্টা করুন।'); return; }
-  if (listening) { recog.stop(); return; }
-  recog = new SR();
-  recog.lang = 'bn-BD';
-  recog.continuous = true;
-  recog.interimResults = true;
-  voiceBase = editor.value && !/\s$/.test(editor.value) ? editor.value + ' ' : editor.value;
-  let finalText = '';
-  recog.onstart = () => { listening = true; voiceBtn.classList.add('listening'); voiceBtn.textContent = '⏹ থামান'; setStatus('🎤 শুনছি… বাংলায় বলুন (internet লাগবে)।'); };
-  recog.onresult = (e) => {
-    let interim = '';
-    for (let i = e.resultIndex; i < e.results.length; i++) {
-      if (e.results[i].isFinal) finalText += e.results[i][0].transcript + ' ';
-      else interim += e.results[i][0].transcript;
-    }
-    editor.value = voiceBase + finalText + interim;
-    updateCount();
-  };
-  recog.onerror = (e) => {
-    setStatus('⚠️ Voice error: ' + e.error + '। Mic permission + internet চেক করুন, অথবা Win+H dictation ব্যবহার করুন।');
-  };
-  recog.onend = () => { listening = false; voiceBtn.classList.remove('listening'); voiceBtn.textContent = '🎤 Voice Typing'; commit(); };
-  try { recog.start(); } catch (err) { setStatus('⚠️ Voice শুরু হয়নি: ' + err.message); }
+const VOICE_URL = 'https://omarfn.github.io/banglaomar/voice.html';
+voiceBtn.onclick = async () => {
+  setStatus('🎤 Browser-এ BanglaOmar Voice খুলছি… সেখানে মাইক চেপে বাংলায় বলুন, Copy করে এখানে Paste করুন। বিকল্প: editor-এ ক্লিক করে Win+H।');
+  try {
+    if (window.banglaOmar && window.banglaOmar.openVoice) await window.banglaOmar.openVoice();
+    else window.open(VOICE_URL, '_blank');
+  } catch (err) {
+    setStatus('⚠️ Browser খুলতে পারিনি। নিজে খুলুন: ' + VOICE_URL + ' অথবা Win+H dictation ব্যবহার করুন।');
+  }
 };
 editor.focus();
